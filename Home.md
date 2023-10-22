@@ -1,1 +1,2 @@
-Welcome to the opusDSD wiki!
+Welcome to the opusDSD wiki! Here you will find the tutorial for training OPUS-DSD!
+* 
