@@ -1,0 +1,1 @@
+To training the opus-DSD, you should prepare a set of input files using a consensus refinement result.
