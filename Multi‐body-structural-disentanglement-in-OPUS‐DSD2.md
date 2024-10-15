@@ -1,1 +1,1 @@
-In this tutorial, we will used the spliceosome dataset to perform multi-body structural disentanglement
+In this tutorial, we will used the spliceosome dataset to perform multi-body structural disentanglement, this dataset is available at https://www.ebi.ac.uk/empiar/EMPIAR-10180/. We will also use the deposited masks from the archive.  
