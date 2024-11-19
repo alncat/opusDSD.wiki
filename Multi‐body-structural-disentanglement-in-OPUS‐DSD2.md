@@ -1,11 +1,11 @@
-In this tutorial, we will used the covid spike dataset to perform multi-body structural disentanglement, this dataset is available at . We will also use the masks deposited in to create required input files for opus-dsd2.
+In this tutorial, we will used the covid spike dataset to perform multi-body structural disentanglement, this dataset is available at https://pan.baidu.com/s/15UXAXSPcmBBmB3hYCCTgvA?pwd=zt87 . We will also use the masks deposited in to create required input files for opus-dsd2.
 
 The required input files are listed as following:
-input image stacks,
-mask for the covid spike protein,
-starfile with consensus refinement results,
-masks for each body,
-starfile defining relative movements between bodies.
+input image stacks, all.mrcs
+mask for the covid spike protein, mask.mrc
+starfile with consensus refinement results, all.star
+masks for each body, mask[1-4].mrc
+starfile defining relative movements between bodies. 4-bodies-tight-mask.star
 
 Additionally, we should use ```dsd prepare_multi``` to extract poses from starfile consensus refinement results and create a mask parameter file. By executing
 
