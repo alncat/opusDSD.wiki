@@ -1,5 +1,6 @@
-In this tutorial, we will used the covid spike dataset to perform multi-body structural disentanglement, this dataset is available at https://pan.baidu.com/s/15UXAXSPcmBBmB3hYCCTgvA?pwd=zt87 . We will also use the masks deposited in to create required input files for opus-dsd2.
+In this tutorial, we will used the covid spike dataset to perform multi-body structural disentanglement, this dataset is available at https://pan.baidu.com/s/15UXAXSPcmBBmB3hYCCTgvA?pwd=zt87 . We will also use the masks deposited in https://pan.baidu.com/s/15UXAXSPcmBBmB3hYCCTgvA?pwd=zt87 to create required input files for opus-dsd2.
 
+#Required Input Files
 The required input files are listed as following:
 input image stacks, all.mrcs
 mask for the covid spike protein, mask.mrc
@@ -28,3 +29,9 @@ Masks/mask2.mrc 1 15 3 Masks/ref2.mrc
 Masks/mask3.mrc 1 15 3 Masks/ref3.mrc
 Masks/mask4.mrc 1 15 3 Masks/ref4.mrc
 ```
+The index for mutli-bodies starts from 1. Therefore, according to this starfile, the movement of the first body is defined in 
+relative to the second body, while the movements of the remaining bodies are defined in relative to the first body. Namely, 
+the rotational axis for the first body is the displacements between the center of masses (com) of the first body and the com of 
+the second body.
+
+#Symmetry Expansion
