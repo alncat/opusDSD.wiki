@@ -33,5 +33,8 @@ The index for mutli-bodies starts from 1. Therefore, according to this starfile,
 relative to the second body, while the movements of the remaining bodies are defined in relative to the first body. Namely, 
 the rotational axis for the first body is the displacements between the center of masses (com) of the first body and the com of 
 the second body.
+<img width="578" alt="image" src="https://github.com/user-attachments/assets/77e24f56-46f2-4a56-ab37-b0d8588fc127" />
+
+The masks and their numberings are shown in the figure above. Therefore, in this starfile, the translation of mask2 (S1) is defined in relative to the mask1 (S2) as it is indicated by the red arrows. The red arrows point from the center of mask1 to the center of mask2. The movement of mask2 will be calculated as the rotation of the red arrows starting from the center of mask1.
 
 #Symmetry Expansion
