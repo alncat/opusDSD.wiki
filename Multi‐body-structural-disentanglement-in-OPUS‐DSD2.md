@@ -13,9 +13,11 @@ Additionally, we should use ```dsd prepare_multi``` to extract poses from starfi
 ```
 dsdsh prepare_multi expanded.star 256 1.098 4-bodies-tight-mask.star 4 --outmasks mask_cov --relion31
 ```
+The above command will output ```expanded_pos_euler.pkl```, which stores the pose parameters for each image, and ```expanded_ctf.pkl```, 
+which stores the ctf parameters for each image.
 
-The mask parameters will be stored in ```mask_cov.pkl``` and in the same directory as ```4-bodies-tight-mask.star```.
-The relative movement among bodies are defined in 4-bodies-tight-mask.star,
+Besides, the mask parameters which defines the rigid-body dynamics among subunits will be stored in ```mask_cov.pkl``` and in the same directory as ```4-bodies-tight-mask.star```.
+The rigid-body dynamics are defined in 4-bodies-tight-mask.star,
 ```
 data_
 loop_
@@ -33,6 +35,7 @@ The index for mutli-bodies starts from 1. Therefore, according to this starfile,
 relative to the second body, while the movements of the remaining bodies are defined in relative to the first body. Namely, 
 the rotational axis for the first body is the displacements between the center of masses (com) of the first body and the com of 
 the second body.
+
 <img width="578" alt="image" src="https://github.com/user-attachments/assets/77e24f56-46f2-4a56-ab37-b0d8588fc127" />
 
 The masks and their numberings are shown in the figure above. Therefore, in this starfile, the translation of mask2 (S1) is defined in relative to the mask1 (S2) as it is indicated by the red arrows. The red arrows point from the center of mask1 to the center of mask2. The movement of mask2 will be calculated as the rotation of the red arrows starting from the center of mask1.
