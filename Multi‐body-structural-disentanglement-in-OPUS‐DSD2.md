@@ -1,12 +1,18 @@
 In this tutorial, we will used the covid spike dataset to perform multi-body structural disentanglement, this dataset is available at https://pan.baidu.com/s/15UXAXSPcmBBmB3hYCCTgvA?pwd=zt87 . We will also use the masks deposited in https://pan.baidu.com/s/15UXAXSPcmBBmB3hYCCTgvA?pwd=zt87 to create required input files for opus-dsd2. (If you didn't have access to the baidu disk, you can download data from EMPIAR-10492 and create masks by yourself using ChimeraX.
 
-#Required Input Files
+# Required Input Files
 The required input files are listed as following:
 input image stacks, all.mrcs
 mask for the covid spike protein, mask.mrc
 starfile with consensus refinement results, all.star
 masks for each body, mask[1-4].mrc
 starfile defining relative movements between bodies. 4-bodies-tight-mask.star
+
+# Symmetry Expansion
+For the covid spike dataset, since the structure has C3 symmetry, we may perform symmetry expansion using relion to get
+```expanded.mrcs``` and ```expanded.star```.
+
+# Input preparation
 
 Additionally, we should use ```dsd prepare_multi``` to extract poses from starfile consensus refinement results and create a mask parameter file. By executing
 
@@ -40,4 +46,22 @@ the second body.
 
 The masks and their numberings are shown in the figure above. Therefore, in this starfile, the translation of mask2 (S1) is defined in relative to the mask1 (S2) as it is indicated by the red arrows. The red arrows point from the center of mask1 to the center of mask2. The movement of mask2 will be calculated as the rotation of the red arrows starting from the center of mask1.
 
-#Symmetry Expansion
+
+
+# Training OPUS-DSD2
+
+After data preparation, you now have the following files:
+
+```
+expanded.star 
+expanded.mrcs #image stack
+expanded_pose_euler.pkl #pose pickle file
+expanded_ctf.pkl #ctf pickle file
+mask.mrc #mask for covid spike structure
+mask_cov.pkl #rigid body dynamics definitions
+```
+You can then train OPUS-DSD2 using the following command:
+```
+dsd train_multi /work/expanded.mrcs --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --masks /work/mask_cov.pkl --zaffdim 4 --plot
+```
+where ```--masks``` specifies the location of pickle file defining the rigid-body dynamics among different subunits, ```--zaffdim``` specifies the dimensions of dynamics latent space.
