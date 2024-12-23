@@ -2,17 +2,19 @@ In this tutorial, we will used the covid spike dataset to perform multi-body str
 
 # Required Input Files
 The required input files are listed as following:
+```
 input image stacks, all.mrcs
 mask for the covid spike protein, mask.mrc
 starfile with consensus refinement results, all.star
 masks for each body, mask[1-4].mrc
 starfile defining relative movements between bodies. 4-bodies-tight-mask.star
+```
 
 # Symmetry Expansion
 For the covid spike dataset, since the structure has C3 symmetry, we may perform symmetry expansion using relion to get
 ```expanded.mrcs``` and ```expanded.star```.
 
-# Input preparation
+# Input Preparation
 
 Additionally, we should use ```dsd prepare_multi``` to extract poses from starfile consensus refinement results and create a mask parameter file. By executing
 
