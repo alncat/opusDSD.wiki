@@ -1,4 +1,4 @@
-In this tutorial, we will used the covid spike dataset to perform multi-body structural disentanglement, this dataset is available at https://pan.baidu.com/s/15UXAXSPcmBBmB3hYCCTgvA?pwd=zt87 . We will also use the masks deposited in https://pan.baidu.com/s/15UXAXSPcmBBmB3hYCCTgvA?pwd=zt87 to create required input files for opus-dsd2. (If you didn't have access to the baidu disk, you can download data from EMPIAR-10492 and create masks by yourself using ChimeraX.
+In this tutorial, we will used the covid spike dataset to perform multi-body structural disentanglement, this dataset is available at https://pan.baidu.com/s/15UXAXSPcmBBmB3hYCCTgvA?pwd=zt87 . We will also use the masks deposited in https://pan.baidu.com/s/15UXAXSPcmBBmB3hYCCTgvA?pwd=zt87 to create required input files for opus-dsd2. (If you didn't have access to the baidu disk, you can download data from EMPIAR-10492 and create masks by yourself using ChimeraX.  There is a tutorial with detailed process for creating masks in https://www.cryst.bbk.ac.uk/embo2019/pracs/RELION%20practical%20EMBO%202019_post%20practice.pdf .
 
 # Required Input Files
 The required input files are listed as following:
