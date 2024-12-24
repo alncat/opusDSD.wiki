@@ -3,16 +3,16 @@ In this tutorial, we will used the covid spike dataset to perform multi-body str
 # Required Input Files
 The required input files are listed as following:
 ```
-input image stacks, all.mrcs
-mask for the covid spike protein, mask.mrc
-starfile with consensus refinement results, all.star
-masks for each body, mask[1-4].mrc
-starfile defining relative movements between bodies. 4-bodies-tight-mask.star
+input image stacks: all.mrcs
+mask for the covid spike protein: mask.mrc
+starfile with consensus refinement results: all.star
+masks for each body: mask[1-4].mrc
+starfile defining relative movements between bodies: 4-bodies-tight-mask.star
 ```
 
 # Symmetry Expansion
-For the covid spike dataset, since the structure has C3 symmetry, we may perform symmetry expansion using relion to get
-```expanded.mrcs``` and ```expanded.star```.
+For the covid spike dataset, since the structure has C3 symmetry, we may perform symmetry expansion using Relion to get
+```expanded.mrcs``` and ```expanded.star``` which are expanded according to C3.
 The symmetry expansion can be performed by the command:
 ```
 relion_particle_symmetry_expand --i all.star --o expanded.star --sym C3
@@ -24,7 +24,7 @@ relion_stack_create --i expanded.star --o expanded --one_by_one
 
 # Input Preparation
 
-Additionally, we should use ```dsd prepare_multi``` to extract poses from starfile consensus refinement results and create a mask parameter file. By executing
+Next, we should use ```dsd prepare_multi``` to extract poses and ctfs from starfile containing consensus refinement results and create a mask parameter file. By executing
 
 ```
 dsdsh prepare_multi expanded.star 256 1.098 4-bodies-tight-mask.star 4 --outmasks mask_cov --relion31
