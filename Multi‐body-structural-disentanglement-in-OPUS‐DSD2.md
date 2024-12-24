@@ -75,3 +75,6 @@ You can then train OPUS-DSD2 using the following command:
 dsd train_multi /work/expanded.mrcs --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --masks /work/mask_cov.pkl --zaffdim 4 --plot
 ```
 where ```--masks``` specifies the location of pickle file defining the rigid-body dynamics among different subunits, ```--zaffdim``` specifies the dimensions of dynamics latent space.
+
+# Analyzing Latent Spaces
+The training of OPUS-DSD2 can generate two latent spaces, composition latent space and dynamics latent space. 
