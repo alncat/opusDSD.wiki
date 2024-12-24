@@ -13,6 +13,14 @@ starfile defining relative movements between bodies. 4-bodies-tight-mask.star
 # Symmetry Expansion
 For the covid spike dataset, since the structure has C3 symmetry, we may perform symmetry expansion using relion to get
 ```expanded.mrcs``` and ```expanded.star```.
+The symmetry expansion can be performed by the command:
+```
+relion_particle_symmetry_expand --i all.star --o expanded.star --sym C3
+```
+We can then create a symmetry expanded image stacks using relion as well:
+```
+relion_stack_create --i expanded.star --o expanded --one_by_one
+```
 
 # Input Preparation
 
