@@ -78,3 +78,9 @@ where ```--masks``` specifies the location of pickle file defining the rigid-bod
 
 # Analyzing Latent Spaces
 The training of OPUS-DSD2 can generate two latent spaces, composition latent space and dynamics latent space. 
+The dynamics latent space can be traversed to reconstruct the rigid-body dynamics. For example, the following command
+```
+dsdsh eval_vol . 19 dpc 1 1.6 --kmeans 20 --dfk 5 --masks ../mask_cov.pkl
+```
+reconstruct the dynamics along first principal component of the dynamics latent space, using the class 5 in the kmeans clustering result 
+as the template conformation.
