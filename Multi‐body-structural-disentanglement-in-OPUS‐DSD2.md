@@ -83,10 +83,23 @@ The analysis can be performed by
 dsdsh analyze . 15 10 20
 ```
 which perform pc analysis for up to the first 10 components and kmeans clustering with 20 classes, for the 15th epoch.
+The analysis will generate two folders, analyze.15 and defanalyze.15, which contains results for composition latent space and 
+dynamics latent space, respectively.
 
 The dynamics latent space can be traversed to reconstruct the rigid-body dynamics. For example, the following command
 ```
-dsdsh eval_vol . 19 dpc 1 1.6 --kmeans 20 --dfk 5 --masks ../mask_cov.pkl
+dsdsh eval_vol . 15 dpc 1 1.6 --kmeans 20 --dfk 5 --masks ../mask_cov.pkl
 ```
 reconstruct the dynamics along first principal component of the dynamics latent space, using the class 5 in the kmeans clustering result 
 as the template conformation.
+
+The composition latent space can be traversed to reconstruct other changes. For example, the following command
+```
+dsdsh eval_vol . 15 pc 1 1.6
+```
+reconstruct the change along first principal component of the composition latent space.
+
+The density maps at the centroids of Kmeans cluster can be reconstructed by the commmand,
+```
+dsdsh eval_vol . 15 kmeans 20 1.6
+```
