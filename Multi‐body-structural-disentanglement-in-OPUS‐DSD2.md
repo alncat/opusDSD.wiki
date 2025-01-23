@@ -103,3 +103,8 @@ The density maps at the centroids of Kmeans cluster can be reconstructed by the 
 ```
 dsdsh eval_vol . 15 kmeans 20 1.6
 ```
+For further analyses, if you want to skip the length umap process, just use
+
+```
+dsdsh analyze . 15 12 30 --skip-umap
+```
