@@ -43,6 +43,7 @@ The above command will output ```expanded_pos_euler.pkl```, which stores the pos
 which stores the ctf parameters for each image.
 
 Besides, the mask parameters which defines the rigid-body dynamics among subunits will be stored in ```mask_cov.pkl``` and in the same directory as ```4-bodies-tight-mask.star```.
+
 The rigid-body dynamics are defined in 4-bodies-tight-mask.star,
 ```
 data_
@@ -66,6 +67,11 @@ the second body.
 
 The masks and their numberings are shown in the figure above. Therefore, in this starfile, the translation of mask2 (S1) is defined in relative to the mask1 (S2) as it is indicated by the red arrows. The red arrows point from the center of mask1 to the center of mask2. The movement of mask2 will be calculated as the rotation of the red arrows starting from the center of mask1.
 
+By contrast, the following command
+```
+dsdsh preapre expanded.star 256 1.098
+```
+will create input files for structural disentanglement without defining rigid-body dynamics.
 
 
 # Training OPUS-DSD2
@@ -85,7 +91,11 @@ You can then train OPUS-DSD2 using the following command:
 dsd train_multi /work/expanded.mrcs --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --masks /work/mask_cov.pkl --zaffdim 4 --plot --accum-step 2
 ```
 where ```--masks``` specifies the location of pickle file defining the rigid-body dynamics among different subunits, ```--zaffdim``` specifies the dimensions of dynamics latent space, ```--accum-step``` specifies the gradient accumulation step, which can help you achieve larger batch size using the same configuration.
-
+By contrast, the following command:
+```
+dsd train_multi /work/expanded.mrcs --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --zaffdim 4 --plot --accum-step 2
+```
+will train OPUS-DSD2 without modelling rigid-body dynamics. The only difference lies in the ```--masks``` argument.
 # Analyzing Latent Spaces
 The training of OPUS-DSD2 can generate two latent spaces, composition latent space and dynamics latent space. 
 The analysis can be performed by
