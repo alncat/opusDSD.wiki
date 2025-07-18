@@ -95,6 +95,14 @@ dsdsh analyze . 15 10 20
 which perform pc analysis for up to the first 10 components and kmeans clustering with 20 classes, for the 15th epoch.
 The analysis will generate two folders, analyze.15 and defanalyze.15, which contains results for composition latent space and 
 dynamics latent space, respectively.
+An example umap visualization of the composition latent space is shown below,
+
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/00e532cb-2968-43d8-abee-4beb88d09d56" />
+
+An example umap visualization of the dynamics latent space is shown below,
+
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/146df1df-fb68-4002-a12e-a23556eeb888" />
+
 
 The dynamics latent space can be traversed to reconstruct the rigid-body dynamics. For example, the following command
 ```
@@ -113,7 +121,7 @@ The density maps at the centroids of Kmeans cluster can be reconstructed by the 
 ```
 dsdsh eval_vol . 15 kmeans 20 1.6
 ```
-For further analyses, if you want to skip the length umap process, just use
+For further analyses, if you want to skip the lengthy umap process, just use
 
 ```
 dsdsh analyze . 15 12 30 --skip-umap
