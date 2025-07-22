@@ -34,7 +34,7 @@ relion_stack_create --i expanded.star --o expanded --one_by_one
 
 # Input Preparation
 
-Next, we should use ```dsd prepare_multi``` to extract poses and ctfs from starfile containing consensus refinement results and create a mask parameter file. By executing
+Next, we should use ```dsd prepare_multi``` to extract poses and ctfs from starfile containing consensus refinement results and create a mask parameter file. Put mask[1-4].mrc into '''Masks''' directory. By executing
 
 ```
 dsdsh prepare_multi expanded.star 256 1.098 4-bodies-tight-mask.star 4 --outmasks mask_cov --relion31
