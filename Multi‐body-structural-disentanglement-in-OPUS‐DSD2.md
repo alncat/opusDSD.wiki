@@ -124,9 +124,13 @@ The dynamics latent space can be traversed to reconstruct the rigid-body dynamic
 dsdsh eval_vol . 15 dpc 1 1.6 --kmeans 20 --dfk 5 --masks ../mask_cov.pkl
 ```
 reconstruct the dynamics along first principal component of the dynamics latent space, using the class 5 in the kmeans clustering result 
-as the template conformation.
+as the template conformation. The following figure shows the dynamics along DPC1 and DPC2,
 
 <img width="795" height="425" alt="image" src="https://github.com/user-attachments/assets/e3840b5a-ae94-4853-9cd8-234b8fc8b192" />
+
+
+https://github.com/user-attachments/assets/676ec91d-8b70-4539-b0cb-ba2fe112362a
+
 
 The composition latent space can be traversed to reconstruct other changes. For example, the following command
 ```
