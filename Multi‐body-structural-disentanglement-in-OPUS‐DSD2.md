@@ -134,9 +134,11 @@ https://github.com/user-attachments/assets/676ec91d-8b70-4539-b0cb-ba2fe112362a
 
 The composition latent space can be traversed to reconstruct other changes. For example, the following command
 ```
-dsdsh eval_vol . 15 pc 1 1.6
+dsdsh eval_vol . 15 pc 3 1.6
 ```
-reconstruct the change along first principal component of the composition latent space.
+reconstruct the change along third principal component of the composition latent space.
+
+https://github.com/user-attachments/assets/aa21e1e6-740a-4d59-a655-91f283f90633
 
 
 For further analyses, if you want to skip the lengthy umap process, just use
@@ -144,3 +146,4 @@ For further analyses, if you want to skip the lengthy umap process, just use
 ```
 dsdsh analyze . 15 12 30 --skip-umap
 ```
+The analysis time will be shortened.
