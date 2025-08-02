@@ -121,6 +121,8 @@ dsdsh eval_vol . 15 dpc 1 1.6 --kmeans 20 --dfk 5 --masks ../mask_cov.pkl
 reconstruct the dynamics along first principal component of the dynamics latent space, using the class 5 in the kmeans clustering result 
 as the template conformation.
 
+<img width="795" height="425" alt="image" src="https://github.com/user-attachments/assets/e3840b5a-ae94-4853-9cd8-234b8fc8b192" />
+
 The composition latent space can be traversed to reconstruct other changes. For example, the following command
 ```
 dsdsh eval_vol . 15 pc 1 1.6
@@ -129,8 +131,11 @@ reconstruct the change along first principal component of the composition latent
 
 The density maps at the centroids of Kmeans cluster can be reconstructed by the commmand,
 ```
-dsdsh eval_vol . 15 kmeans 20 1.6
+dsdsh eval_vol . 15 kmeans 16 1.6
 ```
+<img width="422" height="373" alt="image" src="https://github.com/user-attachments/assets/4206f308-2798-4c67-9b0c-635b32380012" />
+
+
 For further analyses, if you want to skip the lengthy umap process, just use
 
 ```
