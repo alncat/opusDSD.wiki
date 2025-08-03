@@ -147,3 +147,10 @@ For further analyses, if you want to skip the lengthy umap process, just use
 dsdsh analyze . 15 12 30 --skip-umap
 ```
 The analysis time will be shortened.
+
+If you want to get the images for each class, you can use the command
+```
+dsdsh parse_pose expanded.star 256 1.098 . 12 30
+```
+This command will split the expanded.star to 30 files, each corresponding to the images for a class, and store them in 
+```analyze.30/kmeans30/pre*.star```.
