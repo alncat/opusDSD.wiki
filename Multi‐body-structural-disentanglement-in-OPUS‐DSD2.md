@@ -4,6 +4,10 @@ In this tutorial, we will used the covid spike dataset to perform multi-body str
 If you cannot download those files from baidu disk, you can download the spike data from https://ftp.ebi.ac.uk/empiar/world_availability/10492/data/ . 
 
 Note: **OPUS-DSD can also read image paths from starfile in Relion2 format, creating an mrcs is optional.**
+You can downgrade the format of starfile using https://github.com/asarnow/pyem .
+```
+python ~/test/pyem/star.py job055_run_data.star job055_run_data_r2.star -r2
+```
 
 You can create a image stack using ```job055_run_data.star```,
 If you have relion3.1 installed, the stack is created by using the command
