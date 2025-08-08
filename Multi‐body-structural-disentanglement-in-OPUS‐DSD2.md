@@ -2,7 +2,10 @@ In this tutorial, we will used the covid spike dataset to perform multi-body str
 
 # Prepare inputs from EMPIAR
 If you cannot download those files from baidu disk, you can download the spike data from https://ftp.ebi.ac.uk/empiar/world_availability/10492/data/ . 
-You then need to create a image stack using ```job055_run_data.star```,
+
+Note: **OPUS-DSD can also read image paths from starfile in Relion2 format, creating an mrcs is optional.**
+
+You can create a image stack using ```job055_run_data.star```,
 If you have relion3.1 installed, the stack is created by using the command
 ```
 relion_stack_create --i job055_run_data.star --o all --one_by_one
@@ -91,9 +94,19 @@ You can then train OPUS-DSD2 using the following command:
 dsd train_multi /work/expanded.mrcs --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --masks /work/mask_cov.pkl --zaffdim 4 --plot --accum-step 2
 ```
 where ```--masks``` specifies the location of pickle file defining the rigid-body dynamics among different subunits, ```--zaffdim``` specifies the dimensions of dynamics latent space, ```--accum-step``` specifies the gradient accumulation step, which can help you achieve larger batch size using the same configuration.
+
+If you didn't create an mrcs for image stack, you can use the following command:
+```
+dsd train_multi /work/expanded.star --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --masks /work/mask_cov.pkl --zaffdim 4 --plot --accum-step 2
+```
+
 By contrast, the following command:
 ```
 dsd train_multi /work/expanded.mrcs --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --zaffdim 4 --plot --accum-step 2
+```
+or
+```
+dsd train_multi /work/expanded.star --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --zaffdim 4 --plot --accum-step 2
 ```
 will train OPUS-DSD2 without modelling rigid-body dynamics. The only difference lies in the ```--masks``` argument.
 # Analyzing Latent Spaces
