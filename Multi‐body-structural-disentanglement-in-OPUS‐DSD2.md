@@ -103,6 +103,12 @@ If you didn't create an mrcs for image stack, you can use the following command:
 ```
 dsd train_multi /work/expanded.star --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --masks /work/mask_cov.pkl --zaffdim 4 --plot --accum-step 2
 ```
+If you want to train with distributed data parallel, you can use the following command:
+
+```
+torchrun --nproc_per_node=4 -m cryodrgn.commands.train_multi_dist /work/expanded.star --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --zaffdim 4 --accum-step 2
+```
+The above command is faster compared to ```dsd train_multi```.
 
 By contrast, the following command:
 ```
@@ -112,7 +118,9 @@ or
 ```
 dsd train_multi /work/expanded.star --ctf /work/expanded_ctf.pkl --poses /work/expanded_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 1.e-4 --num-gpus 4 --multigpu --beta-control 2. -o ./ -r /work/MaskCreate/job001/mask.mrc --split /work/pkls/sa-split.pkl --lamb 1. --bfactor 3.75 --downfrac 0.75 --valfrac 0.25 --templateres 208 --zaffdim 4 --plot --accum-step 2
 ```
-will train OPUS-DSD2 without modelling rigid-body dynamics. The only difference lies in the ```--masks``` argument.
+
+will train OPUS-DSD2 without modelling rigid-body dynamics. The only difference lies in the ```--masks``` argument. 
+
 # Analyzing Latent Spaces
 The training of OPUS-DSD2 can generate two latent spaces, composition latent space and dynamics latent space. 
 The analysis can be performed by
